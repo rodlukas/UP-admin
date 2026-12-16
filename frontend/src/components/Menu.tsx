@@ -15,7 +15,7 @@ import {
 } from "@rodlukas/fontawesome-pro-solid-svg-icons"
 import { Link, type LinkProps } from "@tanstack/react-router"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import APP_URLS from "../APP_URLS"
 import AuthChecking from "../auth/AuthChecking"

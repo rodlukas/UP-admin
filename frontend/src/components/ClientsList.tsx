@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { dimmedText } from "../global/utility.css"
 import { type MembershipType } from "../types/models"

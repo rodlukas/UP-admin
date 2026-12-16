@@ -1,5 +1,5 @@
 import { Badge } from "@mantine/core"
-import * as React from "react"
+import type * as React from "react"
 
 import { isEnvDemo, isEnvLocal, isEnvTesting } from "../global/funcEnvironments"
 

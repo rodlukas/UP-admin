@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Tooltip } from "@mantine/core"
 import { faExclamationCircle } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import { iconWarning } from "../global/utility.css"
 import { type AttendanceType } from "../types/models"

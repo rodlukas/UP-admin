@@ -1,5 +1,5 @@
 import { Tooltip } from "@mantine/core"
-import * as React from "react"
+import type * as React from "react"
 
 import { type AnalyticsSource } from "../analytics"
 import { type AttendanceType, type LectureType } from "../types/models"

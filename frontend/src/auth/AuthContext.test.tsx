@@ -2,7 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { RouterProvider } from "@tanstack/react-router"
 import { act, render, screen, waitFor } from "@testing-library/react"
 import { http, HttpResponse } from "msw"
-import * as React from "react"
+import type * as React from "react"
 
 import { server } from "../../vitest.setup"
 import { createTestRouter } from "../testUtils/createTestRouter"

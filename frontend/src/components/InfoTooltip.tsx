@@ -1,7 +1,7 @@
 import { FontAwesomeIcon, type FontAwesomeIconProps } from "@fortawesome/react-fontawesome"
 import { Tooltip as MantineTooltip, type TooltipProps } from "@mantine/core"
 import { faInfoCircle } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import { dimmedText, iconWarning } from "../global/utility.css"
 

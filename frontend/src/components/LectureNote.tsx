@@ -1,6 +1,6 @@
 import { Badge } from "@mantine/core"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import { type AttendanceType } from "../types/models"
 
