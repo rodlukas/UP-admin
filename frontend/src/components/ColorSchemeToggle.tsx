@@ -8,7 +8,7 @@ import {
 } from "@mantine/core"
 import type { MantineColorScheme } from "@mantine/core"
 import { faDesktop, faMoon, faSun } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import * as styles from "./ColorSchemeToggle.css"
 import * as menuStyles from "./Menu.css"

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router"
-import * as React from "react"
+import type * as React from "react"
 
 import APP_URLS from "../APP_URLS"
 import { bold as boldStyle, nowrap } from "../global/utility.css"

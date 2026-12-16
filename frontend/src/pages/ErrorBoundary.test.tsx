@@ -2,7 +2,7 @@ import { MantineProvider } from "@mantine/core"
 import * as Sentry from "@sentry/browser"
 import { RouterProvider } from "@tanstack/react-router"
 import { fireEvent, render, screen } from "@testing-library/react"
-import * as React from "react"
+import type * as React from "react"
 
 import Token from "../auth/Token"
 import { createTestRouter } from "../testUtils/createTestRouter"

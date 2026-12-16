@@ -1,5 +1,5 @@
 import { Skeleton } from "@mantine/core"
-import * as React from "react"
+import type * as React from "react"
 
 import * as loginStyles from "../pages/Login.css"
 import { vars } from "../theme/tokens"

@@ -1,6 +1,6 @@
 import { assignInlineVars } from "@vanilla-extract/dynamic"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import { contrastingTextColor } from "../global/utils"
 import { type CourseType } from "../types/models"

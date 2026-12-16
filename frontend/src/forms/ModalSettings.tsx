@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import BaseModal from "../components/BaseModal"
 import AddButton from "../components/buttons/AddButton"

@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { ActionIcon, type ActionIconProps, Tooltip } from "@mantine/core"
 import { faPencil } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import { type ClickableButtonProps } from "../../types/types"
 

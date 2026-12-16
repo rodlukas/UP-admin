@@ -7,7 +7,7 @@ import {
     QueryClient,
 } from "@tanstack/react-query"
 import { type AxiosError } from "axios"
-import * as React from "react"
+import type * as React from "react"
 
 import APP_URLS from "../APP_URLS"
 import Token from "../auth/Token"

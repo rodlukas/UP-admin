@@ -5,7 +5,7 @@ import {
     createRouter,
     Outlet,
 } from "@tanstack/react-router"
-import * as React from "react"
+import type * as React from "react"
 
 type Options = {
     path?: string

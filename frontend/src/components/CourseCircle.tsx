@@ -1,7 +1,7 @@
 import { Tooltip } from "@mantine/core"
 import { assignInlineVars } from "@vanilla-extract/dynamic"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import * as styles from "./CourseCircle.css"
 

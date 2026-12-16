@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Table, UnstyledButton } from "@mantine/core"
 import { faSort, faSortDown, faSortUp } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import { type SortDirection } from "../hooks/useDataTable"
 

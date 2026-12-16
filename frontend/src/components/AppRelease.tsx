@@ -1,5 +1,5 @@
 import { Tooltip } from "@mantine/core"
-import * as React from "react"
+import type * as React from "react"
 
 import { GITHUB_REPO_URL } from "../global/constants"
 

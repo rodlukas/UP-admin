@@ -7,7 +7,7 @@ import "@mantine/notifications/styles.css"
 import "@mantine/spotlight/styles.css"
 import * as Sentry from "@sentry/browser"
 import { RouterProvider } from "@tanstack/react-router"
-import * as React from "react"
+import type * as React from "react"
 import { createRoot } from "react-dom/client"
 
 import { initAnalytics } from "./analytics"

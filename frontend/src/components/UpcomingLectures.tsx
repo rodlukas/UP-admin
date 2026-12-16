@@ -2,7 +2,7 @@ import { faCalendar } from "@rodlukas/fontawesome-pro-solid-svg-icons"
 import { Link } from "@tanstack/react-router"
 import { assignInlineVars } from "@vanilla-extract/dynamic"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import { useLecturesFromDate } from "../api/hooks"
 import APP_URLS from "../APP_URLS"

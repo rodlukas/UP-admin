@@ -2,7 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { Button, type ButtonProps } from "@mantine/core"
 import { faPlus } from "@rodlukas/fontawesome-pro-solid-svg-icons"
 import classNames from "classnames"
-import * as React from "react"
+import type * as React from "react"
 
 import { type ClickableButtonProps } from "../../types/types"
 

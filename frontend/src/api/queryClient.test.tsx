@@ -1,6 +1,6 @@
 import { QueryClientProvider, QueryObserver } from "@tanstack/react-query"
 import { act, renderHook } from "@testing-library/react"
-import * as React from "react"
+import type * as React from "react"
 
 import { type ClientType, type GroupType } from "../types/models"
 

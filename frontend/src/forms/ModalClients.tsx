@@ -1,4 +1,4 @@
-import * as React from "react"
+import type * as React from "react"
 
 import { type AnalyticsSource } from "../analytics"
 import BaseModal from "../components/BaseModal"

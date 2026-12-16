@@ -1,7 +1,7 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import { CloseButton, TextInput } from "@mantine/core"
 import { faSearch } from "@rodlukas/fontawesome-pro-solid-svg-icons"
-import * as React from "react"
+import type * as React from "react"
 
 import * as styles from "./TableToolbar.css"
 
