@@ -4,11 +4,13 @@ Používá se pro nasazené aplikace, případně pro simulaci nasazené aplikac
 Rozšiřuje základní konfiguraci ze souboru base.py.
 """
 
+import logging
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
-from sentry_sdk.integrations.logging import ignore_logger
-from sentry_sdk.scrubber import DEFAULT_DENYLIST, EventScrubber
+from sentry_sdk.integrations.logging import LoggingIntegration, ignore_logger_for_events
 import os
+
+from up.sentry_scrubbing import before_send
 
 from .base import *
 
@@ -20,17 +22,49 @@ ALLOWED_HOSTS = [
 if SENTRY_DSN:
     sentry_sdk.init(
         environment=ENVIRONMENT,
-        integrations=[DjangoIntegration()],
+        integrations=[
+            DjangoIntegration(),
+            # sentry-sdk 3 logging integraci sam nezapina a udalosti z logu ve vychozim
+            # stavu nevytvari - tohle drzi chovani ze sentry-sdk 2: ERROR a vys jako
+            # udalost, INFO a vys jako breadcrumb, zadne Sentry Logs
+            LoggingIntegration(
+                level=None, event_level=logging.ERROR, breadcrumb_level=logging.INFO
+            ),
+        ],
         release="%GIT_COMMIT",
-        # SDK posila u chyb i lokalni promenne ramcu a jeho vychozi scrubber maze jen klice
-        # presne ze seznamu a jen na nejvyssi urovni. `url_secret` (api/services.py) nese
-        # Fio token v URL a heslo z prihlaseni lezi vnorene v `attrs` (api/tokens.py) -
-        # oboji se ma smazat uz tady, ne az serverovym scrubbingem v Sentry.
-        event_scrubber=EventScrubber(denylist=[*DEFAULT_DENYLIST, "url_secret"], recursive=True),
+        # sentry-sdk 3 ve vychozim stavu sbira vic nez drivejsi send_default_pii=False
+        # (identitu uzivatele, tela HTTP pozadavku...) - tohle je nastaveni z migracniho
+        # pruvodce sentry-sdk, ktere odpovida send_default_pii=False
+        data_collection={
+            "user_info": False,
+            "http_bodies": [],
+            "graphql": {"document": False, "variables": False},
+            "gen_ai": {"inputs": False, "outputs": False},
+            "mcp": {"inputs": False, "outputs": False},
+            "database_query_data": False,
+            "queues": False,
+            "http_headers": {
+                "request": {
+                    "mode": "denylist",
+                    "terms": ["forwarded", "-ip", "remote-", "via", "-user"],
+                },
+            },
+            "cookies": {
+                "mode": "denylist",
+                "terms": ["forwarded", "-ip", "remote-", "via", "-user"],
+            },
+            "url_query_params": {
+                "mode": "denylist",
+                "terms": ["forwarded", "-ip", "remote-", "via", "-user"],
+            },
+        },
+        # rekurzivni mazani citlivych klicu (Fio token v `url_secret`, heslo vnorene
+        # v `attrs`), viz up/sentry_scrubbing.py
+        before_send=before_send,
     )
     # gunicorn propaguje access log do rootu, odkud ho SDK bere jako breadcrumbs - radky
     # o stahovani statiky by pri stropu 100 breadcrumbu vytlacily to, co uzivatel delal
-    ignore_logger("gunicorn.access")
+    ignore_logger_for_events("gunicorn.access")
 
 # staticfiles backend musi zustat manifest-based, jinak by {% static %} generoval
 # nehashovane URL bez cache bustingu (manifest vznika pri collectstatic,
