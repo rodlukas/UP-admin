@@ -45,13 +45,13 @@ export const navLink = style({
     padding: `0 1rem 0 calc(${RAIL_ICON_INSET} - ${ACTIVE_MARK_WIDTH})`,
     height: "2.6rem",
     textDecoration: "none",
-    // bez zalamování: při rozbalení pruhu se popisek jen odkryje, nezalomí se a nereflowuje
-    // (ořez řeší `rail` v Main.css.ts)
-    lineHeight: 1,
     whiteSpace: "nowrap",
     color: vars.text.rail,
     fontSize: "1rem",
     fontWeight: 500,
+    // bez zalamování: při rozbalení pruhu se popisek jen odkryje, nezalomí se a nereflowuje
+    // (ořez řeší `rail` v Main.css.ts)
+    lineHeight: 1,
     ":hover": {
         backgroundColor: vars.bg.railHover,
         textDecoration: "none",

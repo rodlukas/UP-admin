@@ -104,8 +104,8 @@ globalStyle(":root[data-mantine-color-scheme='light']", {
 })
 
 globalStyle("body", {
-    lineHeight: 1.5,
     color: vars.text.primary,
+    lineHeight: 1.5,
 })
 
 // fontWeight tlačítek definuje theme (Button.styles.root v theme.ts), tady jen přechod

@@ -194,11 +194,11 @@ export const lectureHeaderCourse = style({
     flex: 1,
     minWidth: 0,
     overflowWrap: "anywhere",
-    lineHeight: 1.25,
     // `currentColor`, ne pevná barva — uvnitř pruhu (`lectureHeader`) musí všechno
     // dědit barvu pruhu, viz globalStyle níže a jeho komentář.
     color: "inherit",
     fontWeight: 600,
+    lineHeight: 1.25,
 })
 
 export const lectureBody = style({

@@ -40,8 +40,8 @@ export const chartTooltip = style([
     surfaceFloating,
     {
         padding: "0.5rem 0.75rem",
-        lineHeight: 1.5,
         color: vars.text.primary,
+        lineHeight: 1.5,
     },
 ])
 
