@@ -76,11 +76,11 @@ globalStyle(".mantine-Modal-content:has(form[data-qa^='form_']) form[data-qa^='f
  * běžný text, nerozeznatelný od obsahu.
  */
 globalStyle(".mantine-Modal-title", {
-    lineHeight: 1.35,
     letterSpacing: "-0.015em",
     color: vars.text.primary,
     fontSize: "1rem",
     fontWeight: 600,
+    lineHeight: 1.35,
 })
 
 globalStyle(".mantine-Modal-content form[data-qa^='form_'] .mantine-Modal-body", {
@@ -129,10 +129,10 @@ globalStyle(
     [formField(".mantine-InputWrapper-label"), formField(".mantine-Textarea-label")].join(", "),
     {
         marginBottom: "0.4rem",
-        lineHeight: 1.35,
         color: vars.text.primary,
         fontSize: "1rem",
         fontWeight: 600,
+        lineHeight: 1.35,
     },
 )
 
@@ -140,9 +140,9 @@ globalStyle(
     "form[data-qa^='form_'] .mantine-InputWrapper-description, form[data-qa^='form_'] .mantine-Textarea-description",
     {
         marginTop: "0.3rem",
-        lineHeight: 1.4,
         color: vars.text.subtleMuted,
         fontSize: "1rem",
+        lineHeight: 1.4,
     },
 )
 
@@ -258,10 +258,10 @@ export const fieldBlock = style({
 })
 
 export const fieldLabel = style({
-    lineHeight: 1.35,
     color: vars.text.primary,
     fontSize: "1rem",
     fontWeight: 600,
+    lineHeight: 1.35,
 })
 
 export const fieldStack = style({
