@@ -282,6 +282,26 @@ class LoginThrottleTest(TestCase):
         self._login("192.0.2.1")
         self.assertEqual(self._login("192.0.2.2").status_code, status.HTTP_401_UNAUTHORIZED)
 
+    @mock.patch.dict(os.environ, {"FLY_APP_NAME": "uspesnyprvnacek-test"})
+    def test_ipv6_addresses_from_one_prefix_share_limit(self) -> None:
+        self._login("2001:db8:0:1::1")
+        self._login("2001:db8:0:1:ffff::2")
+        self.assertEqual(
+            self._login("2001:db8:0:1::3").status_code, status.HTTP_429_TOO_MANY_REQUESTS
+        )
+        # sousedni /64 uz je jina pripojka
+        self.assertEqual(self._login("2001:db8:0:2::1").status_code, status.HTTP_401_UNAUTHORIZED)
+
+    @mock.patch.dict(os.environ, {"FLY_APP_NAME": "uspesnyprvnacek-test"})
+    def test_ipv4_mapped_addresses_are_limited_as_ipv4(self) -> None:
+        # vsechny ::ffff:a.b.c.d lezi v jedne /64 - bez prevodu by sdilely jedno pocitadlo
+        self._login("::ffff:192.0.2.1")
+        self._login("192.0.2.1")
+        self.assertEqual(
+            self._login("::ffff:192.0.2.1").status_code, status.HTTP_429_TOO_MANY_REQUESTS
+        )
+        self.assertEqual(self._login("::ffff:192.0.2.2").status_code, status.HTTP_401_UNAUTHORIZED)
+
     def test_client_sent_fly_header_is_ignored_off_fly(self) -> None:
         # mimo Fly hlavicku nikdo neprepisuje - vlastni hodnotou by si utocnik pri kazdem
         # pokusu zalozil nove pocitadlo
