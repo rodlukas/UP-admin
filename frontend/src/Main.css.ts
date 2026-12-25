@@ -83,10 +83,10 @@ export const railBrand = style({
     padding: `0 1rem 0 ${RAIL_ICON_INSET}`,
     height: "2.1rem",
     textDecoration: "none",
-    lineHeight: 1,
     color: vars.text.railStrong,
     fontSize: "1.3rem",
     fontWeight: 600,
+    lineHeight: 1,
     ":hover": {
         textDecoration: "none",
         color: "#ffffff",
@@ -142,9 +142,9 @@ export const railEnv = style({
     alignItems: "center",
     margin: "0.7rem 0 0",
     padding: `0 1rem 0 ${RAIL_ICON_INSET}`,
-    lineHeight: 1.3,
     color: "rgb(233 238 247 / 0.5)",
     fontSize: "1rem",
+    lineHeight: 1.3,
 })
 
 // Mantine žádný `[data-mantine-modal]` atribut nevykresluje — obsah modalu je

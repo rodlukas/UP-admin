@@ -28,19 +28,19 @@ export const statCardTitle = style({
 })
 
 export const metricValue = style({
-    lineHeight: 1,
     letterSpacing: "-0.02em",
     color: vars.text.heading,
     fontSize: "2.4rem",
     fontWeight: 700,
+    lineHeight: 1,
     fontVariantNumeric: "tabular-nums",
 })
 
 export const statNote = style({
     marginBottom: "0.5rem",
-    lineHeight: 1.45,
     color: vars.text.subtleMuted,
     fontSize: "1rem",
+    lineHeight: 1.45,
 })
 
 export const fetchingOverlay = style({
@@ -52,9 +52,9 @@ export const fetchingOverlay = style({
 export const pageLead = style({
     marginBottom: "1rem",
     maxWidth: "42rem",
-    lineHeight: 1.5,
     color: vars.text.subtleMuted,
     fontSize: "1rem",
+    lineHeight: 1.5,
 })
 
 export const sectionTightTop = style({
@@ -93,9 +93,9 @@ export const filterHeading = style({
 export const filterHint = style({
     marginBottom: "0.5rem",
     maxWidth: "42rem",
-    lineHeight: 1.45,
     color: vars.text.subtleMuted,
     fontSize: "1rem",
+    lineHeight: 1.45,
 })
 
 export const metricToggle = style({
@@ -212,9 +212,9 @@ export const chartTitle = style({
 export const chartCaption = style({
     marginBottom: "0.75rem",
     maxWidth: "48rem",
-    lineHeight: 1.45,
     color: vars.text.subtleMuted,
     fontSize: "1rem",
+    lineHeight: 1.45,
 })
 
 export const chartPanel = style([
